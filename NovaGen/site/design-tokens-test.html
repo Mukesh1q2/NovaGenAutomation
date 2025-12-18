@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Tokens Validation - NovaGen Automation</title>
+    <link rel="stylesheet" href="assets/css/design-tokens.css">
+    <style>
+        body {
+            font-family: var(--font-primary);
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            padding: var(--space-lg);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-2xl);
+            padding-bottom: var(--space-lg);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        h1 {
+            font-size: var(--h1-size);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--line-height-tight);
+            margin: 0;
+        }
+
+        h2 {
+            font-size: var(--h2-size);
+            font-weight: var(--font-weight-bold);
+            margin-top: var(--space-xl);
+            margin-bottom: var(--space-md);
+            color: var(--color-text-accent);
+        }
+
+        h3 {
+            font-size: var(--h3-size);
+            font-weight: var(--font-weight-semibold);
+            margin-top: var(--space-lg);
+            margin-bottom: var(--space-sm);
+        }
+
+        .theme-toggle {
+            padding: var(--button-padding-y) var(--button-padding-x);
+            background: var(--brand-primary);
+            color: white;
+            border: none;
+            border-radius: var(--button-radius);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .color-swatch {
+            padding: var(--space-lg);
+            border-radius: var(--card-radius);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .color-box {
+            height: 80px;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        .spacing-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .spacing-box {
+            background: var(--brand-accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-weight-semibold);
+            border-radius: var(--radius-sm);
+        }
+
+        .typography-demo {
+            margin-top: var(--space-md);
+        }
+
+        .typography-demo p {
+            margin: var(--space-sm) 0;
+        }
+
+        .shadow-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+        }
+
+        .shadow-box {
+            height: 100px;
+            background: var(--color-bg-secondary);
+            border-radius: var(--card-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .radius-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+        }
+
+        .radius-box {
+            width: 100px;
+            height: 100px;
+            background: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--font-size-sm);
+        }
+
+        .status {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-md);
+            border-left: 4px solid var(--brand-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Design Tokens Validation</h1>
+            <button class="theme-toggle" onclick="toggleTheme()">Toggle Dark Mode</button>
+        </div>
+
+        <div class="status">
+            <strong>Current Theme:</strong> <span id="theme-status">Light Mode</span>
+        </div>
+
+        <div class="section">
+            <h2>Brand Colors</h2>
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--brand-primary);"></div>
+                    <strong>Primary</strong><br>
+                    <small>--brand-primary</small>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--brand-secondary);"></div>
+                    <strong>Secondary</strong><br>
+                    <small>--brand-secondary</small>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--brand-accent);"></div>
+                    <strong>Accent</strong><br>
+                    <small>--brand-accent</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Semantic Colors</h2>
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--color-bg-primary); border: 1px solid var(--color-border);"></div>
+                    <strong>BG Primary</strong><br>
+                    <small>--color-bg-primary</small>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--color-bg-secondary);"></div>
+                    <strong>BG Secondary</strong><br>
+                    <small>--color-bg-secondary</small>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--color-text-primary);"></div>
+                    <strong>Text Primary</strong><br>
+                    <small>--color-text-primary</small>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: var(--color-text-accent);"></div>
+                    <strong>Text Accent</strong><br>
+                    <small>--color-text-accent</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Spacing Scale</h2>
+            <div class="spacing-demo">
+                <div class="spacing-box" style="width: var(--space-xs); height: var(--space-xs);">xs</div>
+                <div class="spacing-box" style="width: var(--space-sm); height: var(--space-sm);">sm</div>
+                <div class="spacing-box" style="width: var(--space-md); height: var(--space-md);">md</div>
+                <div class="spacing-box" style="width: var(--space-lg); height: var(--space-lg);">lg</div>
+                <div class="spacing-box" style="width: var(--space-xl); height: var(--space-xl);">xl</div>
+                <div class="spacing-box" style="width: var(--space-2xl); height: var(--space-2xl);">2xl</div>
+                <div class="spacing-box" style="width: var(--space-3xl); height: var(--space-3xl);">3xl</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Typography</h2>
+            <div class="typography-demo">
+                <h1 style="margin: var(--space-sm) 0;">H1 Heading (--h1-size)</h1>
+                <h2 style="margin: var(--space-sm) 0;">H2 Heading (--h2-size)</h2>
+                <h3 style="margin: var(--space-sm) 0;">H3 Heading (--h3-size)</h3>
+                <h4 style="margin: var(--space-sm) 0;">H4 Heading (--h4-size)</h4>
+                <h5 style="margin: var(--space-sm) 0;">H5 Heading (--h5-size)</h5>
+                <h6 style="margin: var(--space-sm) 0;">H6 Heading (--h6-size)</h6>
+                <p style="font-size: var(--font-size-base);">Base text (--font-size-base)</p>
+                <p style="font-size: var(--font-size-lg);">Large text (--font-size-lg)</p>
+                <p style="font-size: var(--font-size-sm);">Small text (--font-size-sm)</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Shadows</h2>
+            <div class="shadow-demo">
+                <div class="shadow-box" style="box-shadow: var(--shadow-sm);">sm</div>
+                <div class="shadow-box" style="box-shadow: var(--shadow-md);">md</div>
+                <div class="shadow-box" style="box-shadow: var(--shadow-lg);">lg</div>
+                <div class="shadow-box" style="box-shadow: var(--shadow-hover);">hover</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Border Radius</h2>
+            <div class="radius-demo">
+                <div class="radius-box" style="border-radius: var(--radius-sm);">sm</div>
+                <div class="radius-box" style="border-radius: var(--radius-md);">md</div>
+                <div class="radius-box" style="border-radius: var(--radius-lg);">lg</div>
+                <div class="radius-box" style="border-radius: var(--radius-xl);">xl</div>
+                <div class="radius-box" style="border-radius: var(--radius-full);">full</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeStatus = document.getElementById('theme-status');
+            
+            if (body.classList.contains('theme-dark')) {
+                body.classList.remove('theme-dark');
+                themeStatus.textContent = 'Light Mode';
+            } else {
+                body.classList.add('theme-dark');
+                themeStatus.textContent = 'Dark Mode';
+            }
+        }
+    </script>
+</body>
+</html>

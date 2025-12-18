@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Component Test - NovaGen Automation</title>
+    <link rel="stylesheet" href="assets/css/design-tokens.css">
+    <link rel="stylesheet" href="assets/css/base-components.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+            padding: 2rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--brand-primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        h1 {
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+        }
+        .test-info {
+            background: var(--color-bg-primary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--color-border);
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Dark Mode</button>
+    
+    <div class="container">
+        <h1>Card Component Test</h1>
+        
+        <div class="test-info">
+            <p><strong>Testing:</strong> Card component base system with hover states and dark mode support</p>
+            <p><strong>Requirements:</strong> 8.1, 8.2, 8.3, 8.4, 8.5, 9.3</p>
+        </div>
+
+        <h2>Basic Cards</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Simple Card</h3>
+                    <p class="card-description">This is a basic card with just a body section. Hover over it to see the elevation effect.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Another Card</h3>
+                    <p class="card-description">Cards use design tokens for consistent spacing, colors, and shadows across light and dark modes.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Third Card</h3>
+                    <p class="card-description">The border color changes to accent orange on hover, and the card lifts with a subtle transform.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Cards with Header and Footer</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4 style="margin: 0; color: var(--brand-primary);">Card Header</h4>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Full Card Structure</h3>
+                    <p class="card-description">This card demonstrates the complete structure with header, body, and footer sections.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary">Primary Action</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4 style="margin: 0; color: var(--brand-primary);">Product Card</h4>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Siemens PLC</h3>
+                    <p class="card-description">High-performance programmable logic controller for industrial automation applications.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-secondary-outline">Learn More</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4 style="margin: 0; color: var(--brand-primary);">Service Card</h4>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Custom Solutions</h3>
+                    <p class="card-description">Tailored automation solutions designed to meet your specific industrial requirements.</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-tertiary">Contact Us</button>
+                </div>
+            </div>
+        </div>
+
+        <h2>Dark Mode Test</h2>
+        <div class="test-info">
+            <p>Click the "Toggle Dark Mode" button in the top-right corner to test dark mode styling.</p>
+            <p><strong>Expected behavior:</strong></p>
+            <ul>
+                <li>Card backgrounds should change to dark blue (#16213E)</li>
+                <li>Border colors should use orange with transparency</li>
+                <li>Hover states should maintain the same spacing and transform</li>
+                <li>Text colors should remain readable with proper contrast</li>
+                <li>Shadows should be enhanced for dark mode</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('theme-dark');
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = document.body.classList.contains('theme-dark') 
+                ? 'Toggle Light Mode' 
+                : 'Toggle Dark Mode';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography System Test - NovaGen Automation</title>
+    <link rel="stylesheet" href="assets/css/design-tokens.css">
+    <link rel="stylesheet" href="assets/css/base-components.css">
+    <style>
+        body {
+            font-family: var(--font-primary);
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            padding: var(--space-2xl);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section {
+            margin-bottom: var(--space-2xl);
+            padding: var(--space-lg);
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-lg);
+        }
+        .theme-toggle {
+            position: fixed;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn btn-primary theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+    
+    <div class="container">
+        <div class="section">
+            <h1>Heading 1 - Typography System Test</h1>
+            <h2>Heading 2 - Design System</h2>
+            <h3>Heading 3 - Component Testing</h3>
+            <h4>Heading 4 - Subsection</h4>
+            <h5>Heading 5 - Minor Heading</h5>
+            <h6>Heading 6 - Smallest Heading</h6>
+        </div>
+
+        <div class="section">
+            <h2>Text Utility Classes</h2>
+            <p>This is regular text in the primary color.</p>
+            <p class="text-accent">This is accent text using the .text-accent class.</p>
+            <h3>Mixed Heading with <span class="text-accent">Accent Text</span></h3>
+        </div>
+
+        <div class="section">
+            <h2>Typography Hierarchy</h2>
+            <h1>H1: 40px (2.5rem) - Bold</h1>
+            <h2>H2: 32px (2rem) - Bold</h2>
+            <h3>H3: 24px (1.5rem) - Semibold</h3>
+            <h4>H4: 20px (1.25rem) - Semibold</h4>
+            <h5>H5: 18px (1.125rem) - Semibold</h5>
+            <h6>H6: 16px (1rem) - Semibold</h6>
+        </div>
+
+        <div class="section">
+            <h2>Spacing Test</h2>
+            <h1>H1 with bottom margin</h1>
+            <p>This paragraph follows H1 with proper spacing.</p>
+            
+            <h2>H2 with bottom margin</h2>
+            <p>This paragraph follows H2 with proper spacing.</p>
+            
+            <h3>H3 with bottom margin</h3>
+            <p>This paragraph follows H3 with proper spacing.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('theme-dark');
+        }
+    </script>
+</body>
+</html>
