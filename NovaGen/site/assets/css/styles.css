@@ -14,16 +14,23 @@
 /* Light Theme (Default) */
 :root {
   /* Legacy color mappings - Now using design tokens */
-  --brand-blue: var(--brand-accent);        /* Maps to brand blue #173A8A */
-  --brand-blue-dark: #0d1f5c;               /* Darker blue for hover states */
-  --brand-accent-dark: #C17A0A;             /* Darker orange for hover states */
-  
+  --brand-blue: var(--brand-accent);
+  /* Maps to brand blue #173A8A */
+  --brand-blue-dark: #0d1f5c;
+  /* Darker blue for hover states */
+  --brand-accent-dark: #C17A0A;
+  /* Darker orange for hover states */
+
   /* CSS Custom Properties for design system */
-  --primary-color: var(--brand-accent);     /* Use brand blue #173A8A */
-  --accent-color: var(--brand-primary);     /* Use accessible orange */
-  --primary-color-rgb: 23, 58, 138;         /* RGB for #173A8A */
-  --accent-color-rgb: 214, 137, 16;         /* RGB for #D68910 */
-  
+  --primary-color: var(--brand-accent);
+  /* Use brand blue #173A8A */
+  --accent-color: var(--brand-primary);
+  /* Use accessible orange */
+  --primary-color-rgb: 23, 58, 138;
+  /* RGB for #173A8A */
+  --accent-color-rgb: 214, 137, 16;
+  /* RGB for #D68910 */
+
   /* Brand-specific Colors */
   --siemens-blue: #009999;
   --mitsubishi-purple: #8e24aa;
@@ -32,7 +39,7 @@
   --omron-red: #d32f2f;
   --control-panel-teal: #009688;
   --customized-pink: #e91e63;
-  
+
   /* Theme Colors - Using Design Tokens */
   --bg: var(--color-bg-primary);
   --text: var(--color-text-primary);
@@ -43,13 +50,13 @@
   --card-bg: var(--color-bg-primary);
   --card-shadow: rgba(0, 0, 0, 0.1);
   --overlay: rgba(0, 0, 0, 0.8);
-  
+
   /* Interactive States */
   --hover-bg: #f1f3f4;
   --focus-ring: var(--brand-primary);
   --success: #28a745;
   --error: #dc3545;
-  
+
   /* Gradients - Using Design Tokens */
   --gradient-primary: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
   --gradient-accent: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-accent-dark) 100%);
@@ -62,23 +69,23 @@
   --bg: #1a1a2e;
   --card-bg: #16213e;
   --muted: #16213e;
-  
+
   /* Text Colors */
   --text: #ffffff;
   --text-muted: #e0e0e0;
   --text-light: #ffffff;
-  
+
   /* Border and Shadow */
   --border: rgba(243, 156, 18, 0.2);
   --card-shadow: rgba(0, 0, 0, 0.4);
-  
+
   /* Interactive States */
   --hover-bg: rgba(243, 156, 18, 0.1);
   --focus-ring: var(--brand-accent);
-  
+
   /* Overlay */
   --overlay: rgba(0, 0, 0, 0.9);
-  
+
   /* Brand Colors (adjusted for dark mode visibility) */
   --siemens-blue: #00cccc;
   --mitsubishi-purple: #a855f7;
@@ -140,7 +147,12 @@ body {
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: 1rem;
@@ -148,21 +160,32 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
-h1 { 
-  font-size: clamp(1.75rem, 4vw, 2.5rem); 
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   line-height: 1.1;
 }
-h2 { 
-  font-size: clamp(1.5rem, 3vw, 2rem); 
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.2;
 }
-h3 { 
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem); 
+
+h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
   line-height: 1.3;
 }
-h4 { font-size: 1.25rem; }
-h5 { font-size: 1.1rem; }
-h6 { font-size: 1rem; }
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.1rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
 
 p {
   margin-bottom: 1rem;
@@ -226,18 +249,65 @@ img {
   padding: 0 0.5rem;
 }
 
-.col-1 { flex: 0 0 8.333%; max-width: 8.333%; }
-.col-2 { flex: 0 0 16.666%; max-width: 16.666%; }
-.col-3 { flex: 0 0 25%; max-width: 25%; }
-.col-4 { flex: 0 0 33.333%; max-width: 33.333%; }
-.col-5 { flex: 0 0 41.666%; max-width: 41.666%; }
-.col-6 { flex: 0 0 50%; max-width: 50%; }
-.col-7 { flex: 0 0 58.333%; max-width: 58.333%; }
-.col-8 { flex: 0 0 66.666%; max-width: 66.666%; }
-.col-9 { flex: 0 0 75%; max-width: 75%; }
-.col-10 { flex: 0 0 83.333%; max-width: 83.333%; }
-.col-11 { flex: 0 0 91.666%; max-width: 91.666%; }
-.col-12 { flex: 0 0 100%; max-width: 100%; }
+.col-1 {
+  flex: 0 0 8.333%;
+  max-width: 8.333%;
+}
+
+.col-2 {
+  flex: 0 0 16.666%;
+  max-width: 16.666%;
+}
+
+.col-3 {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+.col-4 {
+  flex: 0 0 33.333%;
+  max-width: 33.333%;
+}
+
+.col-5 {
+  flex: 0 0 41.666%;
+  max-width: 41.666%;
+}
+
+.col-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.col-7 {
+  flex: 0 0 58.333%;
+  max-width: 58.333%;
+}
+
+.col-8 {
+  flex: 0 0 66.666%;
+  max-width: 66.666%;
+}
+
+.col-9 {
+  flex: 0 0 75%;
+  max-width: 75%;
+}
+
+.col-10 {
+  flex: 0 0 83.333%;
+  max-width: 83.333%;
+}
+
+.col-11 {
+  flex: 0 0 91.666%;
+  max-width: 91.666%;
+}
+
+.col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
 
 /* Header and Navigation */
 header {
@@ -812,7 +882,8 @@ section {
   color: var(--text);
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  min-height: 44px; /* Touch-friendly minimum */
+  min-height: 44px;
+  /* Touch-friendly minimum */
 }
 
 .form-group input:focus,
@@ -840,24 +911,26 @@ section {
 
 /* Touch device optimizations */
 @media (hover: none) and (pointer: coarse) {
+
   .form-group input,
   .form-group textarea,
   .form-group select {
-    font-size: 16px; /* Prevents zoom on iOS */
+    font-size: 16px;
+    /* Prevents zoom on iOS */
   }
-  
+
   .btn {
     min-height: 44px;
     padding: 0.875rem 1.25rem;
     touch-action: manipulation;
   }
-  
+
   .card,
   .mobile-nav a {
     cursor: default;
     touch-action: manipulation;
   }
-  
+
   /* Remove hover effects on touch devices */
   .card:hover,
   .gallery-item:hover,
@@ -865,7 +938,7 @@ section {
     transform: none;
     box-shadow: 0 4px 15px var(--card-shadow);
   }
-  
+
   /* Improve mobile navigation */
   .mobile-nav a,
   .btn,
@@ -874,9 +947,10 @@ section {
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
     tap-highlight-color: rgba(0, 0, 0, 0.1);
   }
-  
+
   /* Improve link touch targets */
-  a, button {
+  a,
+  button {
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -885,23 +959,26 @@ section {
 
 /* Global improvements for better mobile UX */
 @media (max-width: 767px) {
+
   /* Prevent horizontal scroll */
-  html, body {
+  html,
+  body {
     overflow-x: hidden;
   }
-  
+
   /* Better button spacing */
   .btn {
     margin: 0.25rem 0;
   }
-  
+
   /* Improve card spacing */
   .card {
     margin: 0.5rem 0;
   }
-  
+
   /* Better text readability */
-  p, li {
+  p,
+  li {
     font-size: 1rem;
     line-height: 1.6;
   }
@@ -1007,24 +1084,65 @@ footer {
 }
 
 /* Utility Classes */
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-.text-right { text-align: right; }
+.text-center {
+  text-align: center;
+}
 
-.mb-0 { margin-bottom: 0; }
-.mb-1 { margin-bottom: 0.5rem; }
-.mb-2 { margin-bottom: 1rem; }
-.mb-3 { margin-bottom: 1.5rem; }
-.mb-4 { margin-bottom: 2rem; }
+.text-left {
+  text-align: left;
+}
 
-.mt-0 { margin-top: 0; }
-.mt-1 { margin-top: 0.5rem; }
-.mt-2 { margin-top: 1rem; }
-.mt-3 { margin-top: 1.5rem; }
-.mt-4 { margin-top: 2rem; }
+.text-right {
+  text-align: right;
+}
 
-.hidden { display: none; }
-.visible { display: block; }
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-1 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-2 {
+  margin-bottom: 1rem;
+}
+
+.mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 2rem;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-1 {
+  margin-top: 0.5rem;
+}
+
+.mt-2 {
+  margin-top: 1rem;
+}
+
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+.mt-4 {
+  margin-top: 2rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
 
 /* Responsive Design */
 
@@ -1033,40 +1151,41 @@ footer {
   html {
     font-size: 14px;
   }
-  
+
   .container {
     padding: 0 0.75rem;
   }
-  
+
   .mobile-menu-toggle {
     display: block;
     padding: 0.5rem;
-    min-width: 44px; /* Touch-friendly */
+    min-width: 44px;
+    /* Touch-friendly */
     min-height: 44px;
     font-size: 1.25rem;
   }
-  
-  nav ul {
+
+  nav[role="navigation"] ul {
     display: none;
   }
-  
+
   .hero {
     padding: var(--space-2xl) 0;
     margin-top: 60px;
   }
-  
+
   .hero h1 {
     font-size: 1.75rem;
     line-height: 1.2;
     margin-bottom: var(--hero-gap);
   }
-  
+
   .hero p {
     font-size: 1rem;
     line-height: 1.5;
     margin-bottom: var(--hero-gap);
   }
-  
+
   .hero .btn {
     display: block;
     width: 100%;
@@ -1074,68 +1193,87 @@ footer {
     padding: 1rem;
     font-size: 1rem;
   }
-  
+
   .row {
     flex-direction: column;
     margin: 0;
     gap: 0;
   }
-  
+
   .col,
-  .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
-  .col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+  .col-1,
+  .col-2,
+  .col-3,
+  .col-4,
+  .col-5,
+  .col-6,
+  .col-7,
+  .col-8,
+  .col-9,
+  .col-10,
+  .col-11,
+  .col-12 {
     max-width: 100%;
     flex: 0 0 100%;
     padding: 0;
     margin-bottom: 1.5rem;
   }
-  
-  h1 { font-size: 1.75rem; }
-  h2 { font-size: 1.5rem; }
-  h3 { font-size: 1.25rem; }
-  
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
   .card {
     padding: var(--card-padding);
     margin-bottom: var(--space-sm);
   }
-  
+
   .card-grid {
     grid-template-columns: 1fr;
     gap: var(--space-sm);
     margin: var(--space-lg) 0;
   }
-  
+
   .section-header {
     margin-bottom: 2rem;
   }
-  
+
   .section-header h2 {
     font-size: 1.75rem;
     margin-bottom: 0.75rem;
   }
-  
+
   .gallery {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 1rem;
   }
-  
+
   .footer-content {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 10px;
     margin-bottom: 1.5rem;
   }
-  
+
   .footer-section {
     margin-bottom: 1rem;
   }
-  
+
   .btn {
     padding: 0.75rem 1rem;
     font-size: 0.95rem;
-    min-height: 44px; /* Touch-friendly */
+    min-height: 44px;
+    /* Touch-friendly */
   }
-  
+
   /* Improve mobile menu appearance */
   .mobile-nav {
     position: absolute;
@@ -1150,11 +1288,11 @@ footer {
     transition: max-height 0.3s ease;
     z-index: 999;
   }
-  
+
   .mobile-nav.active {
     max-height: 500px;
   }
-  
+
   .mobile-nav ul {
     flex-direction: column;
     gap: 0;
@@ -1162,16 +1300,16 @@ footer {
     padding: 0;
     margin: 0;
   }
-  
+
   .mobile-nav li {
     border-bottom: 1px solid var(--border);
     padding: 0.75rem 0;
   }
-  
+
   .mobile-nav li:last-child {
     border-bottom: none;
   }
-  
+
   .mobile-nav a {
     display: block;
     padding: 0.5rem 0;
@@ -1179,35 +1317,36 @@ footer {
     min-height: 44px;
     line-height: 1.4;
   }
-  
+
   /* Optimize theme toggle for mobile */
   .theme-toggle {
     min-width: 44px;
     min-height: 44px;
     font-size: 0.9rem;
   }
-  
+
   /* Header adjustments */
   .header-content {
     padding: 0.75rem 0;
     flex-wrap: wrap;
   }
-  
+
   .logo {
     height: 50px !important;
     max-width: 200px !important;
     object-fit: contain !important;
   }
-  
+
   /* Contact form mobile optimization */
   .form-group input,
   .form-group textarea,
   .form-group select {
     padding: 1rem;
-    font-size: 16px; /* Prevents zoom on iOS */
+    font-size: 16px;
+    /* Prevents zoom on iOS */
     min-height: 44px;
   }
-  
+
   .form-group textarea {
     min-height: 120px;
   }
@@ -1218,71 +1357,71 @@ footer {
   .container {
     padding: 0 2rem;
   }
-  
+
   .logo {
     height: 50px !important;
     max-width: 200px !important;
     object-fit: contain !important;
   }
-  
+
   nav ul {
     gap: 10px;
   }
-  
+
   .hero {
     padding: var(--space-xl) 0;
   }
-  
+
   .hero h1 {
     font-size: 2.25rem;
   }
-  
+
   .hero p {
     font-size: 1.1rem;
   }
-  
+
   .hero .btn {
     display: inline-block;
     width: auto;
     margin: 0 0.5rem 0 0;
   }
-  
+
   .row {
     gap: 1rem;
   }
-  
+
   .col {
     padding: 0 0.5rem;
   }
-  
+
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-md);
   }
-  
+
   .gallery {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 10px;
   }
-  
+
   .footer-content {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   /* Show desktop nav on tablet */
   .mobile-menu-toggle {
     display: none;
   }
-  
+
   nav ul {
     display: flex;
   }
-  
+
   /* Tablet-specific header adjustments */
   .header-content {
     padding: 1rem 0;
   }
-  
+
   /* Form improvements for tablet */
   .form-group {
     margin-bottom: 1.25rem;
@@ -1294,41 +1433,41 @@ footer {
   .container {
     padding: 0 2rem;
   }
-  
+
   .logo {
     height: 50px !important;
     max-width: 200px !important;
     object-fit: contain !important;
   }
-  
+
   .hero {
     padding: var(--hero-padding-y) 0;
   }
-  
+
   .hero h1 {
     font-size: 3rem;
   }
-  
+
   .hero p {
     font-size: 1.2rem;
   }
-  
+
   .hero .btn {
     display: inline-block;
     width: auto;
     margin: 0 1rem 0 0;
   }
-  
+
   .card-grid {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--space-lg);
   }
-  
+
   .gallery {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 2rem;
   }
-  
+
   .footer-content {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   }
@@ -1339,29 +1478,29 @@ footer {
   .container {
     padding: 0 0.5rem;
   }
-  
+
   .hero h1 {
     font-size: 1.5rem;
   }
-  
+
   .hero p {
     font-size: 0.9rem;
   }
-  
+
   .card {
     padding: 1rem;
   }
-  
+
   .gallery {
     grid-template-columns: 1fr;
   }
-  
+
   .logo {
     height: 50px !important;
     max-width: 200px !important;
     object-fit: contain !important;
   }
-  
+
   .btn {
     padding: 0.6rem 0.8rem;
     font-size: 0.9rem;
@@ -1487,26 +1626,26 @@ footer {
   .map-section {
     padding: 2rem 0;
   }
-  
+
   .map-container {
     grid-template-columns: 1fr;
     gap: 10px;
     margin-top: 1.5rem;
   }
-  
+
   .map-wrapper iframe {
     height: 300px;
   }
-  
+
   .map-info {
     padding: 1.5rem;
     position: static;
   }
-  
+
   .footer-map {
     grid-column: span 1;
   }
-  
+
   .footer-map-container iframe {
     height: 150px;
   }
@@ -1516,11 +1655,11 @@ footer {
   .map-container {
     grid-template-columns: 1.5fr 1fr;
   }
-  
+
   .map-wrapper iframe {
     height: 350px;
   }
-  
+
   .footer-map {
     grid-column: span 2;
   }
@@ -1530,7 +1669,7 @@ footer {
   .footer-content {
     grid-template-columns: 1fr 1fr 1fr 1fr;
   }
-  
+
   .footer-map {
     grid-column: span 1;
   }
@@ -1538,6 +1677,7 @@ footer {
 
 /* Print Styles */
 @media print {
+
   .mobile-menu-toggle,
   .theme-toggle,
   nav,
@@ -1545,11 +1685,11 @@ footer {
   .modal {
     display: none !important;
   }
-  
+
   main {
     margin-top: 0;
   }
-  
+
   .card {
     box-shadow: none;
     border: 1px solid #ccc;

@@ -1,0 +1,48 @@
+{
+  "todos": {
+    "Coordinator": {
+      "1": {
+        "id": "1",
+        "content": "Create modern CSS design system",
+        "details": "1. Upload modern-products-fix.css to /assets/css/ with brand colors, typography (H1: 34px/700, H2: 26px/700, etc.), grid system (3-column ≥1100px, 2-column ≥760px, 1-column mobile), and component styling. 2. Include CSS file in products.html after existing modern-products-styles.css",
+        "status": "completed",
+        "priority": "high"
+      },
+      "2": {
+        "id": "2",
+        "content": "Redesign product cards grid layout",
+        "details": "1. Replace existing cramped product cards with new .products-grid system. 2. Implement consistent card structure with proper spacing, brand colors, and responsive grid. 3. Ensure cards have breathing room and clear CTAs",
+        "status": "completed",
+        "priority": "high"
+      },
+      "3": {
+        "id": "3",
+        "content": "Restructure product detail sections with sticky sidebar",
+        "details": "1. For each brand section (Siemens, Mitsubishi, Delta, Yaskawa), implement two-column layout with main content + sticky sidebar. 2. Apply the provided HTML wrapper structure while preserving all existing content text exactly as-is. 3. Implement sticky sidebar with quote CTAs visible while reading",
+        "status": "completed",
+        "priority": "high"
+      },
+      "4": {
+        "id": "4",
+        "content": "Fix gallery images and responsive design",
+        "details": "1. Update gallery grid with consistent sizing using object-fit: cover. 2. Implement proper responsive srcset for images. 3. Ensure 16:9 thumbnails with lazy loading. 4. Fix uneven grid layout with proper gaps",
+        "status": "completed",
+        "priority": "medium"
+      },
+      "5": {
+        "id": "5",
+        "content": "Apply consistent color scheme and CTAs",
+        "details": "1. Implement brand blue (#173a8a) and orange (#f39c12) consistently across buttons and accents. 2. Fix scattered color accents. 3. Ensure primary buttons have brand-blue background, white text, 8px rounded corners. 4. Make CTAs visually distinct with proper sizing/placement",
+        "status": "completed",
+        "priority": "medium"
+      },
+      "6": {
+        "id": "6",
+        "content": "Test responsive behavior and accessibility",
+        "details": "1. Test mobile layout (single column stacked). 2. Test tablet layout (2-column). 3. Test desktop layout (3-column cards, 2fr/1fr product detail). 4. Ensure sticky sidebar behavior on desktop. 5. Verify accessibility with visible focus states and proper heading structure",
+        "status": "completed",
+        "priority": "medium"
+      }
+    }
+  }
+}

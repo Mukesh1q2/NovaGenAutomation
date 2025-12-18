@@ -30,13 +30,11 @@ export async function POST(request: Request) {
     }
 
     const user = await getUserByEmail(String(email).toLowerCase())
-    console.log('[Login API] User lookup:', user ? 'Found' : 'Not found', 'for email:', email)
     if (!user || !user.passwordHash) {
       return errorResponse(401, 'Invalid credentials', 'INVALID_CREDENTIALS')
     }
 
     const passwordMatch = await bcrypt.compare(password, user.passwordHash)
-    console.log('[Login API] Password match:', passwordMatch)
     if (!passwordMatch) {
       return errorResponse(401, 'Invalid credentials', 'INVALID_CREDENTIALS')
     }
@@ -49,18 +47,15 @@ export async function POST(request: Request) {
 
     const response = NextResponse.json({ success: true })
     const cookieOptions = getSessionCookieOptions()
-    console.log('[Login API] Setting session cookie:', SESSION_COOKIE_NAME, 'with options:', cookieOptions)
     response.cookies.set(
       SESSION_COOKIE_NAME,
       token,
       cookieOptions,
     )
-    console.log('[Login API] Login successful for user:', user.email)
 
     return response
   } catch (error) {
     // Log error to monitoring service in production
-    console.error('[Login API] Error occurred:', error)
     return errorResponse(500, 'Unable to login', 'LOGIN_FAILED')
   }
 }

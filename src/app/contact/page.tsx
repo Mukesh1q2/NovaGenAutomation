@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react'
 import { validateContactForm, ValidationError } from '@/lib/formValidation'
+import { sanitizeInput } from '@/lib/sanitize'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -18,17 +19,43 @@ export default function ContactPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
+    // Sanitize input based on field type
+    let sanitizedValue = value
+    switch (name) {
+      case 'name':
+        sanitizedValue = sanitizeInput(value, 'text')
+        break
+      case 'email':
+        sanitizedValue = sanitizeInput(value, 'email')
+        break
+      case 'phone':
+        sanitizedValue = sanitizeInput(value, 'phone')
+        break
+      case 'message':
+        sanitizedValue = sanitizeInput(value, 'text')
+        break
+    }
+    
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
+    // Sanitize all form data
+    const sanitizedData = {
+      name: sanitizeInput(formData.name, 'text'),
+      email: sanitizeInput(formData.email, 'email'),
+      phone: sanitizeInput(formData.phone, 'phone'),
+      subject: sanitizeInput(formData.subject, 'text'),
+      message: sanitizeInput(formData.message, 'text')
+    }
+    
     // Validate form
-    const validationErrors = validateContactForm(formData)
+    const validationErrors = validateContactForm(sanitizedData)
     setErrors(validationErrors)
     
     if (validationErrors.length > 0) {

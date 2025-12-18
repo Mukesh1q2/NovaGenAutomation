@@ -2,6 +2,26 @@
 
 A modern, feature-rich industrial automation website built with Next.js 15, TypeScript, Tailwind CSS, and Prisma.
 
+## Recent Updates and Fixes
+
+### Security Enhancements
+- ✅ **Reduced admin session duration** from 24 hours to 8 hours for improved security
+- ✅ **Removed sensitive logging** from authentication routes to prevent information leakage
+- ✅ **Added input sanitization** using DOMPurify to prevent XSS attacks
+- ✅ **Implemented rate limiting** on login endpoints to prevent brute force attacks
+- ✅ **Added error boundaries** throughout the application for graceful error handling
+
+### New Pages Added
+- ✅ **Login Page** - User login page that redirects to admin login
+- ✅ **Career Page** - Comprehensive career page with job listings and company culture information
+- ✅ **FAQ Page** - Frequently asked questions page with expandable sections
+
+### Code Quality Improvements
+- ✅ **Enhanced form validation** with proper error handling and user feedback
+- ✅ **Added input sanitization** to prevent malicious input
+- ✅ **Improved error handling** with consistent error boundaries
+- ✅ **Removed sensitive console logs** from production code
+
 ## Features Implemented
 
 ### 1. Enhanced Color Profile and Theme System
@@ -95,7 +115,7 @@ src/
 │   ├── products/       # Product pages
 │   └── ...             # Other pages
 ├── components/         # Reusable React components
-│   ├── layout/         # Layout components (Header, Footer)
+│   ├── layout/          # Layout components (Header, Footer)
 │   ├── sections/       # Page sections
 │   └── ui/             # shadcn/ui components
 ├── lib/                # Utility functions and services

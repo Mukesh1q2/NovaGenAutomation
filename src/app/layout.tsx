@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { CustomThemeProvider } from "@/components/CustomThemeProvider";
 import ChatBot from "@/components/ChatBot";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,10 +48,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         <CustomThemeProvider>
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-          
+          <ErrorBoundary>
+            <Header />
+            <main id="main-content">{children}</main>
+            <Footer />
+          </ErrorBoundary>
           <Toaster />
         </CustomThemeProvider>
       </body>

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { FileText, Calculator, CheckCircle, Send, Check } from 'lucide-react'
 import { validateQuoteForm, ValidationError } from '@/lib/formValidation'
+import { sanitizeInput } from '@/lib/sanitize'
 
 export default function QuotePage() {
   const [formData, setFormData] = useState({
@@ -24,24 +25,58 @@ export default function QuotePage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
+    // Sanitize input based on field type
+    let sanitizedValue = value
+    switch (name) {
+      case 'name':
+      case 'company':
+        sanitizedValue = sanitizeInput(value, 'text')
+        break
+      case 'email':
+        sanitizedValue = sanitizeInput(value, 'email')
+        break
+      case 'phone':
+        sanitizedValue = sanitizeInput(value, 'phone')
+        break
+      case 'description':
+      case 'specifications':
+        sanitizedValue = sanitizeInput(value, 'text')
+        break
+    }
+    
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
+    // Sanitize all form data
+    const sanitizedData = {
+      name: sanitizeInput(formData.name, 'text'),
+      company: sanitizeInput(formData.company, 'text'),
+      email: sanitizeInput(formData.email, 'email'),
+      phone: sanitizeInput(formData.phone, 'phone'),
+      industry: sanitizeInput(formData.industry, 'text'),
+      productType: sanitizeInput(formData.productType, 'text'),
+      quantity: sanitizeInput(formData.quantity, 'text'),
+      budget: sanitizeInput(formData.budget, 'text'),
+      timeline: sanitizeInput(formData.timeline, 'text'),
+      description: sanitizeInput(formData.description, 'text'),
+      specifications: sanitizeInput(formData.specifications, 'text')
+    }
+    
     // Validate form
     const validationErrors = validateQuoteForm({
-      name: formData.name,
-      company: formData.company,
-      email: formData.email,
-      phone: formData.phone,
-      industry: formData.industry,
-      productType: formData.productType,
-      description: formData.description
+      name: sanitizedData.name,
+      company: sanitizedData.company,
+      email: sanitizedData.email,
+      phone: sanitizedData.phone,
+      industry: sanitizedData.industry,
+      productType: sanitizedData.productType,
+      description: sanitizedData.description
     })
     
     setErrors(validationErrors)

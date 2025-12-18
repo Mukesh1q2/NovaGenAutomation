@@ -82,28 +82,48 @@ button:hover {
 
 /* Mobile Responsive Enhancements */
 @media (max-width: 767px) {
+  .header-content {
+    padding: 0.5rem 0 !important;
+    gap: 0.5rem !important;
+  }
+
+  .logo {
+    height: 40px !important;
+    max-width: 150px !important;
+  }
+
+  #themeToggle {
+    display: none !important;
+    /* Hide desktop toggle, use mobile one */
+  }
+
+  .mobile-menu-toggle {
+    font-size: 1.2rem !important;
+    padding: 0.25rem !important;
+  }
+
   .section-title {
     font-size: 1.75rem;
     text-align: center;
   }
-  
+
   .section-subtitle {
     font-size: 1rem;
     text-align: center;
   }
-  
+
   /* Ensure cards stack in single column on mobile */
   .card-grid {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
   }
-  
+
   /* Mobile hero adjustments */
   .hero h1 {
     font-size: 1.75rem;
     line-height: 1.2;
   }
-  
+
   .hero p {
     font-size: 1rem;
     line-height: 1.5;
@@ -115,13 +135,13 @@ button:hover {
   .section-title {
     font-size: 2.25rem;
   }
-  
+
   /* Ensure 2-column grid on tablet */
   .card-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 1.5rem !important;
   }
-  
+
   .row .col-6 {
     flex: 0 0 50% !important;
     max-width: 50% !important;
@@ -130,12 +150,13 @@ button:hover {
 
 /* Desktop Responsive Enhancements */
 @media (min-width: 1024px) {
+
   /* Ensure 3-column grid on desktop */
   .card-grid {
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 2rem !important;
   }
-  
+
   /* 2fr/1fr layout for product details */
   .product-detail-layout {
     display: grid !important;
@@ -193,11 +214,11 @@ button:hover {
   .cta-section {
     padding: 2.5rem 0;
   }
-  
+
   .cta-content h2 {
     font-size: 1.75rem;
   }
-  
+
   .cta-content p {
     font-size: 1rem;
   }
@@ -224,6 +245,7 @@ button:hover {
 
 /* Accessibility: Ensure minimum touch targets */
 @media (pointer: coarse) {
+
   button,
   .btn,
   a[role="button"],
@@ -233,18 +255,16 @@ button:hover {
     min-height: 44px;
     min-width: 44px;
   }
-  
+
   .card {
     cursor: default;
   }
 }
 
-/
-* ========================================
+/* ========================================
    RESPONSIVE BREAKPOINT VALIDATION
    Dark Mode Smooth Transitions
    ======================================== */
-
 /* Ensure smooth transitions between all breakpoints */
 .theme-dark * {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
@@ -255,11 +275,11 @@ button:hover {
   .theme-dark .container {
     padding: 0 0.5rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 1rem;
   }
-  
+
   .theme-dark .btn {
     font-size: 0.9rem;
     padding: 0.6rem 0.8rem;
@@ -270,7 +290,7 @@ button:hover {
   .theme-dark .container {
     padding: 0 0.75rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 1.25rem;
   }
@@ -280,11 +300,11 @@ button:hover {
   .theme-dark .container {
     padding: 0 1rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 1.5rem;
   }
-  
+
   .theme-dark .products-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -297,16 +317,16 @@ button:hover {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 1.75rem;
   }
-  
+
   .theme-dark .hero-content {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .theme-dark .hero-visual {
     height: 300px;
   }
@@ -318,7 +338,7 @@ button:hover {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.75rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 1.85rem;
   }
@@ -329,7 +349,7 @@ button:hover {
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 2rem;
   }
@@ -340,11 +360,11 @@ button:hover {
     grid-template-columns: repeat(3, 1fr);
     gap: 2.5rem;
   }
-  
+
   .theme-dark .product-card {
     padding: 2rem;
   }
-  
+
   .theme-dark .container {
     max-width: 1320px;
   }
@@ -357,7 +377,9 @@ button:hover {
 /* Prevent text overflow in dark mode */
 .theme-dark .brand-title,
 .theme-dark .section-title,
-.theme-dark h1, .theme-dark h2, .theme-dark h3 {
+.theme-dark h1,
+.theme-dark h2,
+.theme-dark h3 {
   word-wrap: break-word;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -399,7 +421,8 @@ button:hover {
 }
 
 .theme-dark .product-card {
-  min-width: 0; /* Prevent grid blowout */
+  min-width: 0;
+  /* Prevent grid blowout */
   width: 100%;
 }
 
@@ -420,24 +443,24 @@ button:hover {
   .theme-dark h1 {
     font-size: clamp(1.75rem, 5vw, 2.5rem);
   }
-  
+
   .theme-dark h2 {
     font-size: clamp(1.5rem, 4vw, 2rem);
   }
-  
+
   .theme-dark h3 {
     font-size: clamp(1.25rem, 3vw, 1.5rem);
   }
-  
+
   .theme-dark p {
     font-size: 1rem;
     line-height: 1.6;
   }
-  
+
   .theme-dark .brand-title {
     font-size: clamp(1.25rem, 4vw, 1.6rem);
   }
-  
+
   .theme-dark .section-title {
     font-size: clamp(1.75rem, 5vw, 2.5rem);
   }
@@ -448,19 +471,19 @@ button:hover {
   .theme-dark h1 {
     font-size: clamp(2rem, 4vw, 2.75rem);
   }
-  
+
   .theme-dark h2 {
     font-size: clamp(1.75rem, 3vw, 2.25rem);
   }
-  
+
   .theme-dark h3 {
     font-size: clamp(1.5rem, 2.5vw, 1.75rem);
   }
-  
+
   .theme-dark .brand-title {
     font-size: clamp(1.4rem, 3vw, 1.6rem);
   }
-  
+
   .theme-dark .section-title {
     font-size: clamp(2rem, 4vw, 2.75rem);
   }
@@ -471,19 +494,19 @@ button:hover {
   .theme-dark h1 {
     font-size: clamp(2.5rem, 4vw, 3.5rem);
   }
-  
+
   .theme-dark h2 {
     font-size: clamp(2rem, 3vw, 2.5rem);
   }
-  
+
   .theme-dark h3 {
     font-size: clamp(1.5rem, 2.5vw, 1.75rem);
   }
-  
+
   .theme-dark .brand-title {
     font-size: 1.6rem;
   }
-  
+
   .theme-dark .section-title {
     font-size: clamp(2.5rem, 4vw, 3rem);
   }
@@ -498,11 +521,11 @@ button:hover {
   .theme-dark section {
     padding: 2rem 0;
   }
-  
+
   .theme-dark .section-intro {
     margin-bottom: 2rem;
   }
-  
+
   .theme-dark .product-header {
     padding: 1.5rem;
     margin-bottom: 2rem;
@@ -514,11 +537,11 @@ button:hover {
   .theme-dark section {
     padding: 3rem 0;
   }
-  
+
   .theme-dark .section-intro {
     margin-bottom: 3rem;
   }
-  
+
   .theme-dark .product-header {
     padding: 2rem;
     margin-bottom: 2.5rem;
@@ -530,11 +553,11 @@ button:hover {
   .theme-dark section {
     padding: 4rem 0;
   }
-  
+
   .theme-dark .section-intro {
     margin-bottom: 4rem;
   }
-  
+
   .theme-dark .product-header {
     padding: 2rem;
     margin-bottom: 2.5rem;
@@ -550,11 +573,11 @@ button:hover {
   .theme-dark .product-card:hover {
     transform: translateY(-4px);
   }
-  
+
   .theme-dark .gallery-item:hover {
     transform: translateY(-5px);
   }
-  
+
   .theme-dark .btn:hover {
     transform: translateY(-1px);
   }
@@ -565,11 +588,11 @@ button:hover {
   .theme-dark .product-card:hover {
     transform: translateY(-8px);
   }
-  
+
   .theme-dark .gallery-item:hover {
     transform: translateY(-10px);
   }
-  
+
   .theme-dark .btn:hover {
     transform: translateY(-2px);
   }
@@ -583,7 +606,9 @@ button:hover {
 /* High contrast text for all breakpoints */
 .theme-dark .brand-title,
 .theme-dark .section-title,
-.theme-dark h1, .theme-dark h2, .theme-dark h3 {
+.theme-dark h1,
+.theme-dark h2,
+.theme-dark h3 {
   color: var(--text);
   /* Ensures 4.5:1 contrast ratio */
 }
@@ -622,6 +647,7 @@ button:hover {
    ======================================== */
 
 @media (max-width: 767px) {
+
   .theme-dark .btn,
   .theme-dark .mobile-menu-toggle,
   .theme-dark .theme-toggle,
@@ -630,12 +656,12 @@ button:hover {
     min-width: 44px;
     padding: 0.75rem 1rem;
   }
-  
+
   .theme-dark .mobile-nav a {
     min-height: 44px;
     padding: 0.75rem 1rem;
   }
-  
+
   .theme-dark .dropdown-content a {
     min-height: 44px;
     padding: 0.75rem 1rem;
@@ -651,7 +677,7 @@ button:hover {
   .theme-dark .hero-content {
     grid-template-columns: 1fr;
   }
-  
+
   .theme-dark .products-grid {
     grid-template-columns: 1fr;
   }
@@ -662,7 +688,7 @@ button:hover {
   .theme-dark .hero {
     padding: 2rem 0;
   }
-  
+
   .theme-dark .products-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
@@ -687,7 +713,7 @@ button:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  
+
   .theme-dark .product-card:hover,
   .theme-dark .gallery-item:hover,
   .theme-dark .btn:hover {

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { LogOut, Menu, X, Package, Grid, FileText, User, Image, Palette } from 'lucide-react'
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import ErrorBoundary from '@/components/ErrorBoundary'
 
 const navigationItems = [
   { name: 'Dashboard', href: '/admin', icon: Grid },
@@ -55,59 +56,61 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="lg:hidden fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-10">
-        <div className="flex items-center justify-between p-4">
-          <button
-            onClick={() => setSidebarOpen((open) => !open)}
-            className="text-gray-500 hover:text-gray-700"
-          >
-            {sidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-          <h1 className="text-lg font-semibold">Admin Panel</h1>
-          <ThemeSwitcher />
-        </div>
-      </div>
-
-      <div
-        className={`fixed inset-y-0 left-0 z-20 bg-white border-r border-gray-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } w-64`}
-      >
-        <div className="flex items-center justify-center h-16 border-b border-gray-200 lg:hidden">
-          <h1 className="text-lg font-semibold">Admin Panel</h1>
-        </div>
-
-        <nav className="mt-6 px-4">
-          <div className="space-y-1">
-            {navigationItems.map(renderNavLink)}
-          </div>
-
-          <div className="mt-8 pt-8 border-t border-gray-200">
+    <ErrorBoundary>
+      <div className="min-h-screen bg-gray-50">
+        <div className="lg:hidden fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-10">
+          <div className="flex items-center justify-between p-4">
             <button
-              onClick={handleLogout}
-              className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-md w-full"
+              onClick={() => setSidebarOpen((open) => !open)}
+              className="text-gray-500 hover:text-gray-700"
             >
-              <LogOut className="h-5 w-5 mr-3" />
-              Logout
+              {sidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
-            <div className="mt-4">
-              <ThemeSwitcher />
-            </div>
+            <h1 className="text-lg font-semibold">Admin Panel</h1>
+            <ThemeSwitcher />
           </div>
-        </nav>
-      </div>
+        </div>
 
-      <div className="lg:ml-64">
-        <div className="lg:pt-0 pt-16">{children}</div>
-      </div>
-
-      {sidebarOpen && (
         <div
-          className="fixed inset-0 z-10 bg-black bg-opacity-50 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-    </div>
+          className={`fixed inset-y-0 left-0 z-20 bg-white border-r border-gray-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
+            sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          } w-64`}
+        >
+          <div className="flex items-center justify-center h-16 border-b border-gray-200 lg:hidden">
+            <h1 className="text-lg font-semibold">Admin Panel</h1>
+          </div>
+
+          <nav className="mt-6 px-4">
+            <div className="space-y-1">
+              {navigationItems.map(renderNavLink)}
+            </div>
+
+            <div className="mt-8 pt-8 border-t border-gray-200">
+              <button
+                onClick={handleLogout}
+                className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-md w-full"
+              >
+                <LogOut className="h-5 w-5 mr-3" />
+                Logout
+              </button>
+              <div className="mt-4">
+                <ThemeSwitcher />
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div className="lg:ml-64">
+          <div className="lg:pt-0 pt-16">{children}</div>
+        </div>
+
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-10 bg-black bg-opacity-50 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+      </div>
+    </ErrorBoundary>
   )
 }

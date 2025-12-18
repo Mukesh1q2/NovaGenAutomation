@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Test</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/theme-fixes.css">
+    <link rel="stylesheet" href="/assets/css/theme-consistency-fixes.css">
+</head>
+<body>
+    <h1>CSS Loading Test</h1>
+    <p>If you can see styled text, CSS is loading correctly.</p>
+    <div class="card">
+        <h2>Test Card</h2>
+        <p>This should be a styled card.</p>
+    </div>
+    <button id="themeToggle" class="theme-toggle">Toggle Theme</button>
+    
+    <script>
+        console.log('JavaScript is working');
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            document.documentElement.classList.toggle('theme-dark');
+            console.log('Theme toggled');
+        });
+    </script>
+</body>
+</html>

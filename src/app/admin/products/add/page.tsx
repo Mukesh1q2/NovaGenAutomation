@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Upload, X, Image as ImageIcon } from 'lucide-react'
+import { sanitizeInput } from '@/lib/sanitize'
 
 interface CategoryOption {
   id: string
@@ -63,8 +64,10 @@ export default function AddProductPage() {
   const handleAddImageUrl = () => {
     if (!newImageUrl.trim()) return
     const trimmed = newImageUrl.trim()
-    if (!imageUrls.includes(trimmed)) {
-      setImageUrls((prev) => [...prev, trimmed])
+    // Sanitize URL
+    const sanitizedUrl = sanitizeInput(trimmed, 'url')
+    if (sanitizedUrl && !imageUrls.includes(sanitizedUrl)) {
+      setImageUrls((prev) => [...prev, sanitizedUrl])
     }
     setNewImageUrl('')
   }
@@ -97,20 +100,34 @@ export default function AddProductPage() {
     setError(null)
 
     try {
-      const payload = {
-        name: formData.name,
-        slug: formData.slug,
-        description: formData.description || null,
-        shortDescription: formData.shortDescription || null,
-        categoryId: formData.categoryId,
+      // Sanitize form data
+      const sanitizedData = {
+        name: sanitizeInput(formData.name, 'product-name'),
+        slug: sanitizeInput(formData.slug, 'text'),
+        description: formData.description ? sanitizeInput(formData.description, 'product-description') : null,
+        shortDescription: formData.shortDescription ? sanitizeInput(formData.shortDescription, 'text') : null,
+        categoryId: sanitizeInput(formData.categoryId, 'text'),
         price: formData.price ? Number(formData.price) : null,
-        sku: formData.sku || null,
-        images: imageUrls.map((url, index) => ({ url, order: index })),
-        tags: formData.tags
-          ? formData.tags.split(',').map((tag) => ({ name: tag.trim() })).filter((tag) => tag.name.length > 0)
-          : [],
+        sku: formData.sku ? sanitizeInput(formData.sku, 'text') : null,
+        tags: formData.tags ? sanitizeInput(formData.tags, 'text') : '',
         isActive: formData.isActive,
         order: formData.order ?? 0,
+      }
+
+      const payload = {
+        name: sanitizedData.name,
+        slug: sanitizedData.slug,
+        description: sanitizedData.description,
+        shortDescription: sanitizedData.shortDescription,
+        categoryId: sanitizedData.categoryId,
+        price: sanitizedData.price,
+        sku: sanitizedData.sku,
+        images: imageUrls.map((url, index) => ({ url, order: index })),
+        tags: sanitizedData.tags
+          ? sanitizedData.tags.split(',').map((tag) => ({ name: tag.trim() })).filter((tag) => tag.name.length > 0)
+          : [],
+        isActive: sanitizedData.isActive,
+        order: sanitizedData.order,
       }
 
       const response = await fetch('/api/products', {

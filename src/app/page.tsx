@@ -5,6 +5,7 @@ import ServiceCardsSection from '@/components/sections/ServiceCardsSection'
 import TeamSection from '@/components/sections/TeamSection'
 import VisionSection from '@/components/sections/VisionSection'
 import BlogSection from '@/components/sections/BlogSection'
+import ErrorBoundary from '@/components/ErrorBoundary'
 
 export default function Home() {
   return (
@@ -20,37 +21,51 @@ export default function Home() {
 
       {/* Hero Carousel */}
       <div className="animate-fade-in">
-        <HeroCarousel />
+        <ErrorBoundary>
+          <HeroCarousel />
+        </ErrorBoundary>
       </div>
 
       {/* Services Section */}
       <div className="animate-fade-in-up">
-        <ServicesSection />
+        <ErrorBoundary>
+          <ServicesSection />
+        </ErrorBoundary>
       </div>
 
       {/* About Section */}
       <div className="animate-fade-in-up animation-delay-200">
-        <AboutSection />
+        <ErrorBoundary>
+          <AboutSection />
+        </ErrorBoundary>
       </div>
 
       {/* Service Cards Section */}
       <div className="animate-fade-in-up animation-delay-400">
-        <ServiceCardsSection />
+        <ErrorBoundary>
+          <ServiceCardsSection />
+        </ErrorBoundary>
       </div>
 
       {/* Team Section */}
       <div className="animate-fade-in-up animation-delay-200">
-        <TeamSection />
+        <ErrorBoundary>
+          <TeamSection />
+        </ErrorBoundary>
       </div>
 
       {/* Vision & Mission Section */}
       <div className="animate-fade-in-up animation-delay-400">
-        <VisionSection />
+        <ErrorBoundary>
+          <VisionSection />
+        </ErrorBoundary>
       </div>
 
       {/* Blog Section */}
       <div className="animate-fade-in-up animation-delay-600">
-        <BlogSection />
+        <ErrorBoundary>
+          <BlogSection />
+        </ErrorBoundary>
       </div>
     </div>
   )
